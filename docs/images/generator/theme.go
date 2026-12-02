@@ -15,7 +15,7 @@ type theme struct {
 	coolSoft   string
 	leaf       string
 	leafSoft   string
-	sectors    [6]string
+	sectors    [8]string
 }
 
 func themes() []theme {
@@ -35,7 +35,7 @@ func themes() []theme {
 			coolSoft:   "#cfe4f3",
 			leaf:       "#4f9a3c",
 			leafSoft:   "#d6ebcb",
-			sectors:    [6]string{"#f9dcc0", "#f4e7b5", "#d6ebcb", "#c9e8e4", "#cfe4f3", "#e4d9f2"},
+			sectors:    [8]string{"#f9dcc0", "#f4e7b5", "#d6ebcb", "#c9e8e4", "#cfe4f3", "#e4d9f2", "#f6d0d8", "#e4efb4"},
 		},
 		{
 			name:       "dark",
@@ -52,7 +52,7 @@ func themes() []theme {
 			coolSoft:   "#234a66",
 			leaf:       "#7cc46a",
 			leafSoft:   "#2f4f27",
-			sectors:    [6]string{"#70451f", "#5c5121", "#2f4f27", "#1f4d48", "#234a66", "#44345e"},
+			sectors:    [8]string{"#70451f", "#5c5121", "#2f4f27", "#1f4d48", "#234a66", "#44345e", "#643040", "#4b5420"},
 		},
 	}
 }
