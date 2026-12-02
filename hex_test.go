@@ -41,6 +41,13 @@ func TestHexFromChunkIndex(t *testing.T) {
 			}
 		}
 	})
+	t.Run("wraps the largest indices", func(t *testing.T) {
+		for _, radius := range testChunkRadii {
+			for _, index := range []int{math.MaxInt, math.MinInt} {
+				hextest.AssertHex(t, HexFromChunkIndex(index, radius), HexFromChunkIndex(geom.FloorMod(index, RangeLen(radius)), radius), strconv.Itoa(radius)+" "+strconv.Itoa(index)+": ")
+			}
+		}
+	})
 	t.Run("panics for a negative radius", func(t *testing.T) {
 		assert.PanicsWith(t, func() {
 			sinkHex = HexFromChunkIndex(0, -1)

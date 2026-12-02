@@ -16,6 +16,9 @@ opens with a **Breaking** group. Renames land as a rename; no deprecated alias i
 ### Changed
 - Require `geometry` v1.24.0
 
+### Fixed
+- `HexFromChunkIndex` wraps an index near the ends of an `int`, where the chunk of the hex it built overflowed and gave a hex outside the range
+
 ## [v1.9.1](https://github.com/gravitton/hexagon/compare/v1.9.0...v1.9.1) (2026-11-22)
 
 ### Changed

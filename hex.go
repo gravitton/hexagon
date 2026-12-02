@@ -27,7 +27,11 @@ func Pt(q, r int) Hex {
 // undoes ChunkIndex on a hex ChunkLocal returns. An index outside [0, RangeLen(radius)) wraps into
 // it. It panics for a negative radius.
 func HexFromChunkIndex(index, radius int) Hex {
-	return Hex{0, index}.ChunkLocal(radius)
+	if radius < 0 {
+		panic(fmt.Errorf("%w %d", ErrNegativeChunkRadius, radius))
+	}
+
+	return Hex{0, geom.FloorMod(index, RangeLen(radius))}.ChunkLocal(radius)
 }
 
 // ParseHex returns the hex in the form String prints, and an error for any other string. Each
