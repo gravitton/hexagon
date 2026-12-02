@@ -2549,9 +2549,11 @@ func ExampleHex_DirectionTo() {
 	h := Pt(0, 0)
 
 	fmt.Println(h.DirectionTo(Pt(1, 0)))
+	fmt.Println(h.DirectionTo(Pt(3, -1)))
 	fmt.Println(h.DirectionTo(Pt(-4, -1)))
 	fmt.Println(h.DirectionTo(h))
 	// Output:
+	// SMinus
 	// SMinus
 	// SPlus
 	// None

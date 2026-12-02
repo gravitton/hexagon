@@ -126,25 +126,28 @@ func directions(t theme) []*panel {
 }
 
 func neighbors(t theme) []*panel {
-	adjacent := backdrop(t, 15, origin, 4, "h.Neighbors()")
+	adjacent := backdrop(t, 15, origin, 3, "h.Neighbors()")
 	for i, h := range origin.Neighbors() {
 		adjacent.cell(h, t.sectors[i])
 		adjacent.label(h, strconv.Itoa(i), t.ink)
 	}
 	adjacent.cell(origin, t.accent)
 
-	diagonal := backdrop(t, 15, origin, 4, "h.DiagonalNeighbors()")
+	diagonal := backdrop(t, 15, origin, 3, "h.DiagonalNeighbors()")
 	for i, h := range origin.DiagonalNeighbors() {
 		diagonal.cell(h, t.sectors[i])
 		diagonal.label(h, strconv.Itoa(i), t.ink)
 	}
 	diagonal.cell(origin, t.accent)
 
-	toward := backdrop(t, 15, origin, 4, "h.DirectionTo(target)")
-	for _, h := range origin.Spiral(4)[1:] {
+	target := hex.Pt(3, -1)
+	toward := backdrop(t, 15, origin, 3, "h.DirectionTo(target)")
+	for _, h := range origin.Spiral(3)[1:] {
 		toward.cell(h, t.sectors[origin.DirectionTo(h)])
 	}
+	toward.outline(target, t.accent, 2)
 	toward.cell(origin, t.accent)
+	toward.note = origin.DirectionTo(target).String() + ", the nearest of the six"
 
 	return []*panel{adjacent, diagonal, toward}
 }

@@ -156,7 +156,7 @@ h := hex.Pt(0, 0)
 h.Neighbors()                // the six adjacent hexes, indexed by Direction
 h.Neighbor(hex.QPlus)        // Hex{1, -1}
 h.DiagonalNeighbors()        // the six hexes two steps away, each between two neighbors
-h.DirectionTo(hex.Pt(4, -1)) // SMinus, the direction nearest to another hex
+h.DirectionTo(hex.Pt(3, -1)) // SMinus, the direction nearest to another hex
 ```
 
 A hex exactly between two directions, as a diagonal neighbor is, takes the earlier of the two by
