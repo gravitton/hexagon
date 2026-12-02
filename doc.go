@@ -105,7 +105,7 @@
 // range of int to RangeSeq, which starts from its far edge; RingSeq, SpiralSeq and SectorSeq walk
 // from the center, so a search with no bound on its radius uses SpiralSeq and breaks.
 //
-// # Reproducibility
+// # Determinism
 //
 // Every product in FractionalHex arithmetic is rounded before it is added, so no fused
 // multiply-add changes the result and the same inputs give the same bits, and the same rounded
