@@ -35,9 +35,9 @@ func coordinates(t theme) []*panel {
 	fills := []string{t.accent, t.accentSoft, t.cell}
 	inks := []string{t.onAccent, t.ink, t.ink}
 
-	axial := newPanel(t, pointyTop, 28, "hex.Pt(q, r)")
-	cube := newPanel(t, pointyTop, 28, "h.QRS()")
-	length := newPanel(t, pointyTop, 28, "h.Length()")
+	axial := newPanel(t, pointyTop, largeCell, "hex.Pt(q, r)")
+	cube := newPanel(t, pointyTop, largeCell, "h.QRS()")
+	length := newPanel(t, pointyTop, largeCell, "h.Length()")
 	for _, h := range origin.Range(2) {
 		axial.cell(h, t.cell)
 		axial.text(h, 0, font{size: 11}, span{strconv.Itoa(h.Q), t.accent}, span{",", t.muted}, span{strconv.Itoa(h.R), t.cool})
@@ -58,7 +58,7 @@ func coordinates(t theme) []*panel {
 func arithmetic(t theme) []*panel {
 	a, b := hex.Pt(2, -1), hex.Pt(-1, 2)
 
-	add := backdrop(t, 18, origin, 3, "a.Add(b)")
+	add := backdrop(t, mediumCell, origin, 4, "a.Add(b)")
 	sum := a.Add(b)
 	add.cell(origin, t.shade)
 	add.cell(a, t.accentSoft)
@@ -71,7 +71,7 @@ func arithmetic(t theme) []*panel {
 	add.label(b, "b", t.ink)
 	add.label(sum, "+", t.ink)
 
-	subtract := backdrop(t, 18, origin, 3, "a.Subtract(b)")
+	subtract := backdrop(t, mediumCell, origin, 4, "a.Subtract(b)")
 	difference := a.Subtract(b)
 	subtract.cell(origin, t.shade)
 	subtract.cell(a, t.accentSoft)
@@ -83,7 +83,7 @@ func arithmetic(t theme) []*panel {
 	subtract.label(b, "b", t.ink)
 	subtract.label(difference, "−", t.ink)
 
-	multiply := backdrop(t, 18, origin, 4, "a.Multiply(2)")
+	multiply := backdrop(t, mediumCell, origin, 4, "a.Multiply(2)")
 	multiply.cell(origin, t.shade)
 	for _, factor := range []int{2, -1} {
 		product := a.Multiply(factor)
@@ -109,15 +109,15 @@ func directions(t theme) []*panel {
 
 	panels := make([]*panel, 0, len(compasses))
 	for _, compass := range compasses {
-		p := newPanel(t, compass.orientation, 38, compass.caption)
+		p := newPanel(t, compass.orientation, largeCell, compass.caption)
 		p.cell(origin, t.accent)
 		for i, direction := range hex.Directions() {
 			h := origin.Neighbor(direction)
 			p.cell(h, t.sectors[i])
 			degrees := int(math.Round(direction.Angle() * 180 / math.Pi))
-			p.text(h, -11, font{size: 12}, span{direction.String(), t.ink})
-			p.text(h, 3, font{size: 9.5, family: sans}, span{compass.names[i], t.muted})
-			p.text(h, 16, font{size: 9}, span{strconv.Itoa(i) + " · " + strconv.Itoa(degrees) + "°", t.muted})
+			p.text(h, -10, font{size: 10.5}, span{direction.String(), t.ink})
+			p.text(h, 1.5, font{size: 8, family: sans}, span{compass.names[i], t.muted})
+			p.text(h, 12, font{size: 8}, span{strconv.Itoa(i) + " · " + strconv.Itoa(degrees) + "°", t.muted})
 		}
 		panels = append(panels, p)
 	}
@@ -126,14 +126,14 @@ func directions(t theme) []*panel {
 }
 
 func neighbors(t theme) []*panel {
-	adjacent := backdrop(t, 15, origin, 3, "h.Neighbors()")
+	adjacent := backdrop(t, mediumCell, origin, 3, "h.Neighbors()")
 	for i, h := range origin.Neighbors() {
 		adjacent.cell(h, t.sectors[i])
 		adjacent.label(h, strconv.Itoa(i), t.ink)
 	}
 	adjacent.cell(origin, t.accent)
 
-	diagonal := backdrop(t, 15, origin, 3, "h.DiagonalNeighbors()")
+	diagonal := backdrop(t, mediumCell, origin, 3, "h.DiagonalNeighbors()")
 	for i, h := range origin.DiagonalNeighbors() {
 		diagonal.cell(h, t.sectors[i])
 		diagonal.label(h, strconv.Itoa(i), t.ink)
@@ -141,7 +141,7 @@ func neighbors(t theme) []*panel {
 	diagonal.cell(origin, t.accent)
 
 	target := hex.Pt(3, -1)
-	toward := backdrop(t, 15, origin, 3, "h.DirectionTo(target)")
+	toward := backdrop(t, mediumCell, origin, 3, "h.DirectionTo(target)")
 	for _, h := range origin.Spiral(3)[1:] {
 		toward.cell(h, t.sectors[origin.DirectionTo(h)])
 	}
@@ -153,11 +153,11 @@ func neighbors(t theme) []*panel {
 }
 
 func traversal(t theme) []*panel {
-	disc := backdrop(t, 15, origin, 3, "h.Range(2)")
+	disc := backdrop(t, mediumCell, origin, 3, "h.Range(2)")
 	disc.cells(origin.Range(2), t.accentSoft)
 	disc.cell(origin, t.accent)
 
-	ring := backdrop(t, 15, origin, 3, "h.Ring(2)")
+	ring := backdrop(t, mediumCell, origin, 3, "h.Ring(2)")
 	ring.cells(origin.Ring(2), t.accentSoft)
 	ring.path(append(origin.Ring(2), origin.Ring(2)[0]), t.accent)
 	for i, h := range origin.Ring(2) {
@@ -165,7 +165,7 @@ func traversal(t theme) []*panel {
 	}
 	ring.cell(origin, t.accent)
 
-	spiral := backdrop(t, 15, origin, 3, "h.Spiral(2)")
+	spiral := backdrop(t, mediumCell, origin, 3, "h.Spiral(2)")
 	spiral.cells(origin.Spiral(2), t.accentSoft)
 	spiral.path(origin.Spiral(2), t.accent)
 	for i, h := range origin.Spiral(2) {
@@ -173,7 +173,7 @@ func traversal(t theme) []*panel {
 	}
 
 	a, b := hex.Pt(-3, 1), hex.Pt(3, -2)
-	line := backdrop(t, 15, origin, 3, "a.LineTo(b)")
+	line := backdrop(t, mediumCell, origin, 3, "a.LineTo(b)")
 	line.cells(a.LineTo(b), t.accentSoft)
 	line.segment(a, b, t.ink, false)
 	line.cell(a, t.accent)
@@ -198,7 +198,7 @@ func circles(t theme) []*panel {
 }
 
 func disc(t theme, radius float64, caption string) *panel {
-	p := backdrop(t, 13, origin, 5, caption)
+	p := backdrop(t, smallCell, origin, 5, caption)
 	p.cells(origin.Circle(radius), t.accentSoft)
 	p.cell(origin, t.accent)
 	p.label(origin, "h", t.onAccent)
@@ -249,7 +249,7 @@ func chunks(t theme) []*panel {
 }
 
 func tiling(t theme, view hex.Hex, caption string) *panel {
-	p := newPanel(t, pointyTop, 14, caption)
+	p := newPanel(t, pointyTop, smallCell, caption)
 	fills := [3]string{t.accentSoft, t.coolSoft, t.leafSoft}
 	for _, h := range view.Range(5) {
 		chunk := h.Chunk(2)
@@ -260,7 +260,7 @@ func tiling(t theme, view hex.Hex, caption string) *panel {
 }
 
 func sectors(t theme) []*panel {
-	cone := backdrop(t, 16, origin, 4, "h.Sector(4, hex.QPlus, 1)")
+	cone := backdrop(t, mediumCell, origin, 4, "h.Sector(4, hex.QPlus, 1)")
 	cone.cells(origin.Sector(4, hex.QPlus, 1), t.accentSoft)
 	for i, h := range origin.Sector(4, hex.QPlus, 1) {
 		cone.label(h, strconv.Itoa(i), t.ink)
@@ -271,13 +271,13 @@ func sectors(t theme) []*panel {
 	cone.cell(origin, t.accent)
 	cone.label(origin, "h", t.onAccent)
 
-	wide := backdrop(t, 16, origin, 4, "h.Sector(4, hex.QPlus, 2)")
+	wide := backdrop(t, mediumCell, origin, 4, "h.Sector(4, hex.QPlus, 2)")
 	wide.cells(origin.Sector(4, hex.QPlus, 2), t.accentSoft)
 	wide.cell(origin, t.accent)
 	wide.label(origin, "h", t.onAccent)
 
 	first, second := origin.Sector(4, hex.QPlus, 1), origin.Sector(4, hex.SMinus, 1)
-	border := backdrop(t, 16, origin, 4, "neighbors share a border")
+	border := backdrop(t, mediumCell, origin, 4, "neighbors share a border")
 	border.cells(first, t.accentSoft)
 	border.cells(second, t.coolSoft)
 	for _, h := range first {
@@ -305,7 +305,7 @@ func sight(t theme) []*panel {
 	panels := make([]*panel, 0, len(cases)+1)
 	for _, c := range cases {
 		seen := a.HasLineOfSight(b, contains(set(c.blocking...)))
-		p := backdrop(t, 18, hex.Pt(1, 1), 2, c.name+": "+verdict(seen))
+		p := backdrop(t, largeCell, hex.Pt(1, 1), 2, c.name+": "+verdict(seen))
 		p.cells(c.blocking, t.wall)
 		if seen {
 			p.segment(a, b, t.accent, false)
@@ -339,7 +339,7 @@ func walk(t theme) []*panel {
 		walked := !slices.ContainsFunc(line[1:len(line)-1], blocked)
 		seen := origin.HasLineOfSight(c.target, blocked)
 
-		p := backdrop(t, 18, hex.Pt(1, 1), 2, "walking LineTo: "+verdict(walked))
+		p := backdrop(t, largeCell, hex.Pt(1, 1), 2, "walking LineTo: "+verdict(walked))
 		p.note = "HasLineOfSight: " + verdict(seen)
 		p.cell(c.wall, t.wall)
 		for _, h := range line {
@@ -375,7 +375,7 @@ func field(t theme) []*panel {
 	for _, c := range candidates {
 		seen[c] = source.HasLineOfSight(c, blocked)
 	}
-	pairwise := backdrop(t, 14, origin, 5, "a.HasLineOfSight(c, blocked)")
+	pairwise := backdrop(t, smallCell, origin, 5, "a.HasLineOfSight(c, blocked)")
 	pairwise.cells(walls, t.wall)
 	for _, c := range candidates {
 		if seen[c] {
@@ -398,7 +398,7 @@ func field(t theme) []*panel {
 	for h := range source.FieldOfViewSeq(5, blocked) {
 		visible[h] = true
 	}
-	sweep := newPanel(t, pointyTop, 14, "a.FieldOfView(5, blocked)")
+	sweep := newPanel(t, pointyTop, smallCell, "a.FieldOfView(5, blocked)")
 	for _, h := range origin.Range(5) {
 		switch {
 		case blocked(h):
@@ -416,7 +416,7 @@ func field(t theme) []*panel {
 	for h := range source.FieldOfViewSectorSeq(5, hex.SMinus, 2, blocked) {
 		facing[h] = true
 	}
-	cone := backdrop(t, 14, origin, 5, "a.FieldOfViewSector(5, hex.SMinus, 2, blocked)")
+	cone := backdrop(t, smallCell, origin, 5, "a.FieldOfViewSector(5, hex.SMinus, 2, blocked)")
 	for _, h := range source.Sector(5, hex.SMinus, 2) {
 		switch {
 		case blocked(h):
@@ -437,7 +437,7 @@ func field(t theme) []*panel {
 func transform(t theme) []*panel {
 	a, b := hex.Pt(3, -1), hex.Pt(1, 0)
 
-	turn := backdrop(t, 16, origin, 3, "a.Turn(steps)")
+	turn := backdrop(t, mediumCell, origin, 3, "a.Turn(steps)")
 	for steps := range 6 {
 		turn.cell(a.Turn(steps), t.accentSoft)
 		turn.label(a.Turn(steps), strconv.Itoa(steps), t.ink)
@@ -446,7 +446,7 @@ func transform(t theme) []*panel {
 	turn.cell(a, t.accent)
 	turn.label(a, "a", t.onAccent)
 
-	around := backdrop(t, 16, origin, 3, "a.TurnAround(b, steps)")
+	around := backdrop(t, mediumCell, origin, 3, "a.TurnAround(b, steps)")
 	for steps := range 6 {
 		around.cell(a.TurnAround(b, steps), t.coolSoft)
 		around.label(a.TurnAround(b, steps), strconv.Itoa(steps), t.ink)
@@ -456,7 +456,7 @@ func transform(t theme) []*panel {
 	around.cell(a, t.accent)
 	around.label(a, "a", t.onAccent)
 
-	reflect := backdrop(t, 16, origin, 3, "a.ReflectQ(), ReflectR(), ReflectS()")
+	reflect := backdrop(t, mediumCell, origin, 3, "a.ReflectQ(), ReflectR(), ReflectS()")
 	mirrors := []struct {
 		name  string
 		axis  hex.Hex
@@ -512,7 +512,7 @@ type view struct {
 func systems(t theme, o orientation, views []view, shifted func(geom.Point[int]) int) []*panel {
 	panels := make([]*panel, 0, len(views))
 	for _, v := range views {
-		p := newPanel(t, o, 18, v.system.String())
+		p := newPanel(t, o, mediumCell, v.system.String())
 		p.note = v.note
 		for row := range 4 {
 			for column := range 5 {
@@ -537,7 +537,7 @@ func rounding(t theme) []*panel {
 	f := hex.FracPt(1.4, -1.8)
 	colors := []string{t.accent, t.cool, t.leaf}
 
-	p := newPanel(t, pointyTop, 30, "f.Round()")
+	p := newPanel(t, pointyTop, largeCell, "f.Round()")
 	area := origin.Range(2)
 	for _, h := range area {
 		p.cell(h, t.cell)

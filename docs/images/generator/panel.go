@@ -8,6 +8,12 @@ import (
 	hex "github.com/gravitton/hexagon"
 )
 
+const (
+	smallCell  = 14.0
+	mediumCell = 17.0
+	largeCell  = 32.0
+)
+
 type orientation func(cellScale geom.Size[float64], system hex.CoordinateSystem) *grid.HexLayout
 
 var (
@@ -62,7 +68,7 @@ func (p *panel) text(h hex.Hex, dy float64, f font, spans ...span) {
 }
 
 func (p *panel) label(h hex.Hex, text, color string) {
-	p.text(h, 0, font{size: math.Round(p.size() * 0.62)}, span{text, color})
+	p.text(h, 0, font{size: min(math.Round(p.size()*0.62), 15)}, span{text, color})
 }
 
 func (p *panel) segment(a, b hex.Hex, color string, dashed bool) {
