@@ -17,6 +17,7 @@ const (
 	pageWidth = 960.0
 	margin    = 12.0
 	gap       = 32.0
+	clearance = 12.0
 	captionAt = 24.0
 	noteAt    = 15.0
 	captionPt = 11.0
@@ -78,7 +79,11 @@ func (c *canvas) cover(at point) {
 }
 
 func (c *canvas) width() float64 {
-	return max(c.bounds.Width(), widthOf(c.caption, captionPt), widthOf(c.note, notePt))
+	return max(c.bounds.Width(), c.labelWidth())
+}
+
+func (c *canvas) labelWidth() float64 {
+	return max(widthOf(c.caption, captionPt), widthOf(c.note, notePt))
 }
 
 func (c *canvas) height() float64 {
@@ -196,11 +201,10 @@ func (s style) String() string {
 }
 
 func render(t theme, panels []*panel) (string, error) {
-	slots := slotsOf(panels)
-	row, height := gap*float64(len(panels)-1), 0.0
+	centers, row := centersOf(panels)
+	height := 0.0
 	captioned, noted := false, false
-	for i, p := range panels {
-		row += slots[i]
+	for _, p := range panels {
 		height = max(height, p.height())
 		captioned = captioned || p.caption != ""
 		noted = noted || p.note != ""
@@ -220,42 +224,47 @@ func render(t theme, panels []*panel) (string, error) {
 	var svg strings.Builder
 	fmt.Fprintf(&svg, `<svg xmlns="http://www.w3.org/2000/svg" width="%.0f" height="%.0f" viewBox="0 0 %.0f %.0f" role="img">`+"\n", pageWidth, total, pageWidth, total)
 
-	x := (pageWidth - row) / 2
 	for i, p := range panels {
-		left := x + (slots[i]-p.bounds.Width())/2 - p.bounds.Min.X
+		x := (pageWidth-row)/2 + centers[i]
+		left := x - p.bounds.Width()/2 - p.bounds.Min.X
 		top := margin + (height-p.height())/2 - p.bounds.Min.Y
 		fmt.Fprintf(&svg, `<g transform="translate(%s %s)">`+"\n%s</g>\n", pixel(left), pixel(top), p.content(i))
 		if p.caption != "" {
 			fmt.Fprintf(&svg, `<text x="%s" y="%s" font-family="%s" font-size="%g" text-anchor="middle" fill="%s">%s</text>`+"\n",
-				pixel(x+slots[i]/2), pixel(margin+height+captionAt-4), mono, captionPt, t.muted, p.caption)
+				pixel(x), pixel(margin+height+captionAt-4), mono, captionPt, t.muted, p.caption)
 		}
 		if p.note != "" {
 			fmt.Fprintf(&svg, `<text x="%s" y="%s" font-family="%s" font-size="%g" text-anchor="middle" fill="%s">%s</text>`+"\n",
-				pixel(x+slots[i]/2), pixel(margin+height+captionAt+noteAt-4), sans, notePt, t.muted, p.note)
+				pixel(x), pixel(margin+height+captionAt+noteAt-4), sans, notePt, t.muted, p.note)
 		}
-		x += slots[i] + gap
 	}
 	svg.WriteString("</svg>\n")
 
 	return svg.String(), nil
 }
 
-func slotsOf(panels []*panel) []float64 {
-	widest, even := 0.0, true
-	for _, p := range panels {
-		widest = max(widest, p.width())
-		even = even && p.bounds.Width() == panels[0].bounds.Width()
+func centersOf(panels []*panel) ([]float64, float64) {
+	widen := 0.0
+	for i := 1; i < len(panels); i++ {
+		a, b := panels[i-1], panels[i]
+		drawn := (a.bounds.Width()+b.bounds.Width())/2 + gap
+		labelled := (a.labelWidth()+b.labelWidth())/2 + clearance
+		widen = max(widen, labelled-drawn)
 	}
 
-	slots := make([]float64, len(panels))
-	for i, p := range panels {
-		slots[i] = p.width()
-		if even && widest <= (pageWidth-margin*2-gap*float64(len(panels)-1))/float64(len(panels)) {
-			slots[i] = widest
-		}
+	centers := make([]float64, len(panels))
+	left, right := -panels[0].width()/2, panels[0].width()/2
+	for i := 1; i < len(panels); i++ {
+		a, b := panels[i-1], panels[i]
+		centers[i] = centers[i-1] + (a.bounds.Width()+b.bounds.Width())/2 + gap + widen
+		left = min(left, centers[i]-b.width()/2)
+		right = max(right, centers[i]+b.width()/2)
+	}
+	for i := range centers {
+		centers[i] -= left
 	}
 
-	return slots
+	return centers, right - left
 }
 
 func widthOf(text string, size float64) float64 {

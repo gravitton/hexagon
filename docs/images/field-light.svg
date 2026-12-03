@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="286" viewBox="0 0 960 286" role="img">
-<g transform="translate(157.8 131.0)">
+<g transform="translate(169.5 131.0)">
 <polygon points="-121.2,-14.0 -109.1,-7.0 -109.1,7.0 -121.2,14.0 -133.4,7.0 -133.4,-7.0" fill="#fdfbf9" stroke="#cfc7be" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="-109.1,7.0 -97.0,14.0 -97.0,28.0 -109.1,35.0 -121.2,28.0 -121.2,14.0" fill="#fdfbf9" stroke="#cfc7be" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="-97.0,28.0 -84.9,35.0 -84.9,49.0 -97.0,56.0 -109.1,49.0 -109.1,35.0" fill="#fdfbf9" stroke="#cfc7be" stroke-width="1" stroke-linejoin="round"/>
@@ -116,8 +116,8 @@
 <polygon points="0.0,-14.0 12.1,-7.0 12.1,7.0 0.0,14.0 -12.1,7.0 -12.1,-7.0" fill="#e8883a" stroke="#cfc7be" stroke-width="1" stroke-linejoin="round"/>
 <text x="0.0" y="3.1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="middle" fill="#1c1713">a</text>
 </g>
-<text x="157.8" y="270.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#8a8178">a.HasLineOfSight(c, blocked)</text>
-<g transform="translate(456.5 131.0)">
+<text x="169.5" y="270.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#8a8178">a.HasLineOfSight(c, blocked)</text>
+<g transform="translate(468.3 131.0)">
 <polygon points="-121.2,-14.0 -109.1,-7.0 -109.1,7.0 -121.2,14.0 -133.4,7.0 -133.4,-7.0" fill="#e6e0d9" stroke="#cfc7be" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="-109.1,7.0 -97.0,14.0 -97.0,28.0 -109.1,35.0 -121.2,28.0 -121.2,14.0" fill="#e6e0d9" stroke="#cfc7be" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="-97.0,28.0 -84.9,35.0 -84.9,49.0 -97.0,56.0 -109.1,49.0 -109.1,35.0" fill="#e6e0d9" stroke="#cfc7be" stroke-width="1" stroke-linejoin="round"/>
@@ -212,8 +212,8 @@
 <polygon points="0.0,-14.0 12.1,-7.0 12.1,7.0 0.0,14.0 -12.1,7.0 -12.1,-7.0" fill="#e8883a" stroke="#cfc7be" stroke-width="1" stroke-linejoin="round"/>
 <text x="0.0" y="3.1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="middle" fill="#1c1713">a</text>
 </g>
-<text x="456.5" y="270.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#8a8178">a.FieldOfView(5, blocked)</text>
-<g transform="translate(778.7 131.0)">
+<text x="468.3" y="270.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#8a8178">a.FieldOfView(5, blocked)</text>
+<g transform="translate(767.0 131.0)">
 <polygon points="-121.2,-14.0 -109.1,-7.0 -109.1,7.0 -121.2,14.0 -133.4,7.0 -133.4,-7.0" fill="#fdfbf9" stroke="#cfc7be" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="-109.1,7.0 -97.0,14.0 -97.0,28.0 -109.1,35.0 -121.2,28.0 -121.2,14.0" fill="#fdfbf9" stroke="#cfc7be" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="-97.0,28.0 -84.9,35.0 -84.9,49.0 -97.0,56.0 -109.1,49.0 -109.1,35.0" fill="#fdfbf9" stroke="#cfc7be" stroke-width="1" stroke-linejoin="round"/>
@@ -351,5 +351,5 @@
 <polygon points="0.0,-14.0 12.1,-7.0 12.1,7.0 0.0,14.0 -12.1,7.0 -12.1,-7.0" fill="#e8883a" stroke="#cfc7be" stroke-width="1" stroke-linejoin="round"/>
 <text x="0.0" y="3.1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" text-anchor="middle" fill="#1c1713">a</text>
 </g>
-<text x="778.7" y="270.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#8a8178">a.FieldOfViewSector(5, hex.SMinus, 2, blocked)</text>
+<text x="767.0" y="270.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" text-anchor="middle" fill="#8a8178">a.FieldOfViewSector(5, hex.SMinus, 2, blocked)</text>
 </svg>
