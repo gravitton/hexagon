@@ -305,7 +305,7 @@ func sight(t theme) []*panel {
 	panels := make([]*panel, 0, len(cases)+1)
 	for _, c := range cases {
 		seen := a.HasLineOfSight(b, contains(set(c.blocking...)))
-		p := backdrop(t, largeCell, hex.Pt(1, 1), 2, c.name+": "+verdict(seen))
+		p := backdrop(t, mediumCell, hex.Pt(1, 1), 2, c.name+": "+verdict(seen))
 		p.cells(c.blocking, t.wall)
 		if seen {
 			p.segment(a, b, t.accent, false)
@@ -339,7 +339,7 @@ func walk(t theme) []*panel {
 		walked := !slices.ContainsFunc(line[1:len(line)-1], blocked)
 		seen := origin.HasLineOfSight(c.target, blocked)
 
-		p := backdrop(t, largeCell, hex.Pt(1, 1), 2, "walking LineTo: "+verdict(walked))
+		p := backdrop(t, mediumCell, hex.Pt(1, 1), 2, "walking LineTo: "+verdict(walked))
 		p.note = "HasLineOfSight: " + verdict(seen)
 		p.cell(c.wall, t.wall)
 		for _, h := range line {
