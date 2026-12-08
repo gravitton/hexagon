@@ -4,5 +4,5 @@ go 1.27
 
 require (
 	github.com/gravitton/assert v1.9.0
-	github.com/gravitton/geometry v1.24.0
+	github.com/gravitton/geometry v1.25.0
 )

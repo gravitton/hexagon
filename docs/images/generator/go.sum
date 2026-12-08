@@ -2,7 +2,7 @@ github.com/gravitton/assert v1.9.0 h1:TSE2x8ElQbn2gHUcI6KFJQNdwhmiVM2CwKQKaPHLHE
 github.com/gravitton/assert v1.9.0/go.mod h1:yVqrLcw3zNJ/nttsqylX+C5Z12Yow7cC6ZB4k92pHik=
 github.com/gravitton/container v1.1.1 h1:XjWU1fcocaRCHMRanDlvh6P8hFYg9/A5C+9Aj1uAgJo=
 github.com/gravitton/container v1.1.1/go.mod h1:pt4Br7hv5oIBwGgbgiCXcEibCztRAQOWWLmslGYnWjI=
-github.com/gravitton/geometry v1.24.0 h1:+hq9pEoc6eccJR9v/cS2hwAfJ49dohs0VXmrQWVt/2w=
-github.com/gravitton/geometry v1.24.0/go.mod h1:nCPh9NECpqmw2Pj92cng3Zf6txnWBl+b9Hl6PA1ov04=
+github.com/gravitton/geometry v1.25.0 h1:rIR1UMsY2H0wXejcA7sdS/kwNCSWvlg2EAtFg9LZZnM=
+github.com/gravitton/geometry v1.25.0/go.mod h1:nCPh9NECpqmw2Pj92cng3Zf6txnWBl+b9Hl6PA1ov04=
 github.com/gravitton/grid v1.7.0 h1:PL3c5afWf1GZGDjisEMtmqx/IWe+aLOaPdGfNcdN5fE=
 github.com/gravitton/grid v1.7.0/go.mod h1:UOWDN7HILYKyIQN34asTRZlvwIXY3IAjh942U8aiWqk=

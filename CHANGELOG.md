@@ -13,6 +13,9 @@ opens with a **Breaking** group. Renames land as a rename; no deprecated alias i
 
 ## [Unreleased](https://github.com/gravitton/hexagon/compare/v1.9.2...main)
 
+### Changed
+- Require `geometry` v1.25.0
+
 ## [v1.9.2](https://github.com/gravitton/hexagon/compare/v1.9.1...v1.9.2) (2026-12-03)
 
 ### Changed
