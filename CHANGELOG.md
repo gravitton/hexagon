@@ -11,7 +11,9 @@ more expensive of the two. A breaking change opens its entry with **breaking**, 
 opens with a **Breaking** group. Renames land as a rename; no deprecated alias is kept.
 
 
-## [Unreleased](https://github.com/gravitton/hexagon/compare/v1.9.2...main)
+## [Unreleased](https://github.com/gravitton/hexagon/compare/v1.10.0...main)
+
+## [v1.10.0](https://github.com/gravitton/hexagon/compare/v1.9.2...v1.10.0) (2026-12-22)
 
 ### Changed
 - **breaking** `Hex.Spiral` and `SpiralSeq` walk one unbroken line, each hex a neighbor of the one before: a ring starts one hex past its `SMinus` corner and ends on it, where it started on the corner and the walk jumped two steps to the next ring. `Ring` and `FieldOfView` keep their order
