@@ -5,6 +5,8 @@ package main
 import (
 	"cmp"
 	"fmt"
+	"math"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -15,6 +17,8 @@ const (
 	mono      = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 	sans      = "Helvetica Neue, Helvetica, Arial, sans-serif"
 	pageWidth = 960.0
+	heroWidth = 936.0
+	heroDepth = 292.5
 	margin    = 12.0
 	gap       = 32.0
 	clearance = 12.0
@@ -30,10 +34,11 @@ type point = geom.Point[float64]
 type pixel float64
 
 type style struct {
-	fill   string
-	stroke string
-	width  float64
-	dashed bool
+	fill    string
+	stroke  string
+	width   float64
+	dashed  bool
+	opacity float64
 }
 
 type font struct {
@@ -60,6 +65,22 @@ type canvas struct {
 
 func newCanvas(t theme, caption string) canvas {
 	return canvas{theme: t, caption: caption}
+}
+
+func heroArea() geom.Box[float64] {
+	return geom.Bx(geom.Pt(0.0, 0.0), geom.Pt(heroWidth, heroDepth))
+}
+
+func fade(distance, reach float64) float64 {
+	return max(0, 1-distance/reach)
+}
+
+func glow(strength float64) float64 {
+	return 0.1 + float64(0.9*strength*math.Sqrt(strength))
+}
+
+func hundredths(value float64) float64 {
+	return math.Round(value*100) / 100
 }
 
 func (c *canvas) clip(view geom.Box[float64]) {
@@ -187,9 +208,13 @@ func (p pixel) String() string {
 }
 
 func (s style) String() string {
+	opacity := ""
+	if s.opacity != 0 {
+		opacity = fmt.Sprintf(` opacity="%g"`, hundredths(s.opacity))
+	}
 	fill := cmp.Or(s.fill, "none")
 	if s.stroke == "" {
-		return fmt.Sprintf(` fill="%s" stroke="none"`, fill)
+		return fmt.Sprintf(` fill="%s" stroke="none"%s`, fill, opacity)
 	}
 
 	dash := ""
@@ -197,7 +222,7 @@ func (s style) String() string {
 		dash = ` stroke-dasharray="5 4"`
 	}
 
-	return fmt.Sprintf(` fill="%s" stroke="%s" stroke-width="%g"%s`, fill, s.stroke, s.width, dash)
+	return fmt.Sprintf(` fill="%s" stroke="%s" stroke-width="%g"%s%s`, fill, s.stroke, hundredths(s.width), dash, opacity)
 }
 
 func render(t theme, panels []*panel) (string, error) {
@@ -269,4 +294,74 @@ func centersOf(panels []*panel) ([]float64, float64) {
 
 func widthOf(text string, size float64) float64 {
 	return float64(len([]rune(text))) * size * glyph
+}
+
+func contours(field func(point) float64, area geom.Box[float64], step, level float64) [][]point {
+	type corner = geom.Point[int]
+	type side struct{ a, b corner }
+
+	columns, rows := int(math.Ceil(area.Width()/step)), int(math.Ceil(area.Height()/step))
+	at := func(c corner) point {
+		return area.Min.AddXY(float64(float64(c.X)*step), float64(float64(c.Y)*step))
+	}
+	values := make(map[corner]float64, (columns+1)*(rows+1))
+	for y := range rows + 1 {
+		for x := range columns + 1 {
+			values[geom.Pt(x, y)] = field(at(geom.Pt(x, y)))
+		}
+	}
+
+	next := map[side][]side{}
+	var order []side
+	for y := range rows {
+		for x := range columns {
+			corners := [4]corner{geom.Pt(x, y), geom.Pt(x+1, y), geom.Pt(x+1, y+1), geom.Pt(x, y+1)}
+			var crossed []side
+			for i, a := range corners {
+				b := corners[(i+1)%4]
+				if (values[a] < level) == (values[b] < level) {
+					continue
+				}
+				if b.Compare(a) < 0 {
+					a, b = b, a
+				}
+				crossed = append(crossed, side{a, b})
+			}
+			for i := 0; i < len(crossed); i += 2 {
+				a, b := crossed[i], crossed[i+1]
+				next[a], next[b] = append(next[a], b), append(next[b], a)
+				order = append(order, a, b)
+			}
+		}
+	}
+
+	used := map[side]bool{}
+	walk := func(from side) []point {
+		var line []point
+		for {
+			used[from] = true
+			line = append(line, at(from.a).Lerp(at(from.b), (level-values[from.a])/(values[from.b]-values[from.a])))
+			i := slices.IndexFunc(next[from], func(s side) bool { return !used[s] })
+			if i < 0 {
+				return line
+			}
+			from = next[from][i]
+		}
+	}
+
+	var lines [][]point
+	for _, closed := range []bool{false, true} {
+		for _, from := range order {
+			if used[from] || !closed && len(next[from]) != 1 {
+				continue
+			}
+			line := walk(from)
+			if closed {
+				line = append(line, line[0])
+			}
+			lines = append(lines, geom.PolLn(line).Simplify(step/40).Points)
+		}
+	}
+
+	return lines
 }

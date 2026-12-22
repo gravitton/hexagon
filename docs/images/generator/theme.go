@@ -2,6 +2,7 @@ package main
 
 type theme struct {
 	name       string
+	page       string
 	ink        string
 	onAccent   string
 	muted      string
@@ -22,6 +23,7 @@ func themes() []theme {
 	return []theme{
 		{
 			name:       "light",
+			page:       "#ffffff",
 			ink:        "#1c1713",
 			onAccent:   "#1c1713",
 			muted:      "#8a8178",
@@ -39,6 +41,7 @@ func themes() []theme {
 		},
 		{
 			name:       "dark",
+			page:       "#0d1117",
 			ink:        "#f0e9e2",
 			onAccent:   "#1c1713",
 			muted:      "#a39a90",
