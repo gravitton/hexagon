@@ -143,13 +143,12 @@
 <polygon points="58.9,-68.0 73.6,-59.5 73.6,-42.5 58.9,-34.0 44.2,-42.5 44.2,-59.5" fill="#221d19" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="73.6,-42.5 88.3,-34.0 88.3,-17.0 73.6,-8.5 58.9,-17.0 58.9,-34.0" fill="#221d19" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="88.3,-17.0 103.1,-8.5 103.1,8.5 88.3,17.0 73.6,8.5 73.6,-8.5" fill="#221d19" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
-<polygon points="29.4,-17.0 44.2,-8.5 44.2,8.5 29.4,17.0 14.7,8.5 14.7,-8.5" fill="#70451f" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="14.7,8.5 29.4,17.0 29.4,34.0 14.7,42.5 0.0,34.0 0.0,17.0" fill="#5c5121" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="-14.7,8.5 0.0,17.0 0.0,34.0 -14.7,42.5 -29.4,34.0 -29.4,17.0" fill="#2f4f27" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="-29.4,-17.0 -14.7,-8.5 -14.7,8.5 -29.4,17.0 -44.2,8.5 -44.2,-8.5" fill="#1f4d48" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="-14.7,-42.5 0.0,-34.0 0.0,-17.0 -14.7,-8.5 -29.4,-17.0 -29.4,-34.0" fill="#234a66" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="14.7,-42.5 29.4,-34.0 29.4,-17.0 14.7,-8.5 0.0,-17.0 0.0,-34.0" fill="#44345e" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
-<polygon points="58.9,-17.0 73.6,-8.5 73.6,8.5 58.9,17.0 44.2,8.5 44.2,-8.5" fill="#70451f" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="29.4,-17.0 44.2,-8.5 44.2,8.5 29.4,17.0 14.7,8.5 14.7,-8.5" fill="#70451f" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="44.2,8.5 58.9,17.0 58.9,34.0 44.2,42.5 29.4,34.0 29.4,17.0" fill="#70451f" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="29.4,34.0 44.2,42.5 44.2,59.5 29.4,68.0 14.7,59.5 14.7,42.5" fill="#5c5121" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="0.0,34.0 14.7,42.5 14.7,59.5 0.0,68.0 -14.7,59.5 -14.7,42.5" fill="#5c5121" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
@@ -161,7 +160,7 @@
 <polygon points="0.0,-68.0 14.7,-59.5 14.7,-42.5 0.0,-34.0 -14.7,-42.5 -14.7,-59.5" fill="#234a66" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="29.4,-68.0 44.2,-59.5 44.2,-42.5 29.4,-34.0 14.7,-42.5 14.7,-59.5" fill="#44345e" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="44.2,-42.5 58.9,-34.0 58.9,-17.0 44.2,-8.5 29.4,-17.0 29.4,-34.0" fill="#44345e" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
-<polygon points="88.3,-17.0 103.1,-8.5 103.1,8.5 88.3,17.0 73.6,8.5 73.6,-8.5" fill="#70451f" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="58.9,-17.0 73.6,-8.5 73.6,8.5 58.9,17.0 44.2,8.5 44.2,-8.5" fill="#70451f" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="73.6,8.5 88.3,17.0 88.3,34.0 73.6,42.5 58.9,34.0 58.9,17.0" fill="#70451f" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="58.9,34.0 73.6,42.5 73.6,59.5 58.9,68.0 44.2,59.5 44.2,42.5" fill="#5c5121" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="44.2,59.5 58.9,68.0 58.9,85.0 44.2,93.5 29.4,85.0 29.4,68.0" fill="#5c5121" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
@@ -179,6 +178,7 @@
 <polygon points="44.2,-93.5 58.9,-85.0 58.9,-68.0 44.2,-59.5 29.4,-68.0 29.4,-85.0" fill="#44345e" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="58.9,-68.0 73.6,-59.5 73.6,-42.5 58.9,-34.0 44.2,-42.5 44.2,-59.5" fill="#44345e" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="73.6,-42.5 88.3,-34.0 88.3,-17.0 73.6,-8.5 58.9,-17.0 58.9,-34.0" fill="#70451f" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="88.3,-17.0 103.1,-8.5 103.1,8.5 88.3,17.0 73.6,8.5 73.6,-8.5" fill="#70451f" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 <polygon points="73.6,-42.5 88.3,-34.0 88.3,-17.0 73.6,-8.5 58.9,-17.0 58.9,-34.0" fill="none" stroke="#e8883a" stroke-width="2" stroke-linejoin="round"/>
 <polygon points="0.0,-17.0 14.7,-8.5 14.7,8.5 0.0,17.0 -14.7,8.5 -14.7,-8.5" fill="#e8883a" stroke="#5a524b" stroke-width="1" stroke-linejoin="round"/>
 </g>

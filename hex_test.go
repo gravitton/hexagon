@@ -1016,7 +1016,7 @@ func TestHex_Spiral(t *testing.T) {
 		assert.Equal(t, testHexZero.Spiral(0), []Hex{Pt(0, 0)})
 	})
 	t.Run("radius one is the center and its ring", func(t *testing.T) {
-		assert.Equal(t, testHexZero.Spiral(1), []Hex{Pt(0, 0), Pt(1, 0), Pt(0, 1), Pt(-1, 1), Pt(-1, 0), Pt(0, -1), Pt(1, -1)})
+		assert.Equal(t, testHexZero.Spiral(1), []Hex{Pt(0, 0), Pt(0, 1), Pt(-1, 1), Pt(-1, 0), Pt(0, -1), Pt(1, -1), Pt(1, 0)})
 	})
 	t.Run("holds the hexes of Range", func(t *testing.T) {
 		for _, n := range []int{1, 2, 3, 5} {
@@ -1025,6 +1025,18 @@ func TestHex_Spiral(t *testing.T) {
 
 			slices.SortFunc(spiral, Hex.Compare)
 			assert.Equal(t, spiral, testHex.Range(n))
+		}
+	})
+	t.Run("every hex is a neighbor of the one before", func(t *testing.T) {
+		spiral := testHex.Spiral(6)
+		for i := 1; i < len(spiral); i++ {
+			assert.Equal(t, spiral[i-1].DistanceTo(spiral[i]), 1, spiral[i].String()+": ")
+		}
+	})
+	t.Run("every ring ends where Ring starts", func(t *testing.T) {
+		for radius := range 6 {
+			spiral := testHex.Spiral(radius)
+			assert.Equal(t, spiral[len(spiral)-1], testHex.Ring(radius)[0], strconv.Itoa(radius)+": ")
 		}
 	})
 	t.Run("nearest first", func(t *testing.T) {
@@ -1941,11 +1953,11 @@ func TestHex_FieldOfView(t *testing.T) {
 	t.Run("a zero radius sees the hex alone", func(t *testing.T) {
 		assert.Equal(t, testHex.FieldOfView(0, everything), []Hex{testHex})
 	})
-	t.Run("a nil blocked shows the spiral", func(t *testing.T) {
-		assert.Equal(t, testHex.FieldOfView(4, nil), testHex.Spiral(4))
+	t.Run("a nil blocked shows every ring", func(t *testing.T) {
+		assert.Equal(t, testHex.FieldOfView(4, nil), ringsOf(testHex, 4))
 	})
 	t.Run("the neighbors are visible whatever blocks", func(t *testing.T) {
-		assert.Equal(t, testHex.FieldOfView(5, everything), testHex.Spiral(1))
+		assert.Equal(t, testHex.FieldOfView(5, everything), ringsOf(testHex, 1))
 	})
 	t.Run("a hex hides those behind it and is visible itself", func(t *testing.T) {
 		visible := testHexZero.FieldOfView(3, among([]Hex{Pt(1, 0)}))
@@ -1964,7 +1976,7 @@ func TestHex_FieldOfView(t *testing.T) {
 			for _, radius := range []int{1, 2, 3, 7, 16, 33} {
 				for _, modulus := range []int{1, 2, 3, 4, 5, 7, 11, 23, 97} {
 					blocked := scattered(modulus)
-					assert.Equal(t, source.FieldOfView(radius, blocked), seenAmong(source, source.Spiral(radius), blocked), source.String()+" within "+strconv.Itoa(radius)+" past one in "+strconv.Itoa(modulus)+": ")
+					assert.Equal(t, source.FieldOfView(radius, blocked), seenAmong(source, ringsOf(source, radius), blocked), source.String()+" within "+strconv.Itoa(radius)+" past one in "+strconv.Itoa(modulus)+": ")
 				}
 			}
 		}
@@ -2018,7 +2030,7 @@ func FuzzHex_FieldOfView(f *testing.F) {
 			return geom.FloorMod(hex.Q*factorQ+hex.R*factorR, modulus) == 0
 		}
 
-		assert.Equal(t, source.FieldOfView(radius, blocked), seenAmong(source, source.Spiral(radius), blocked), source.String()+" within "+strconv.Itoa(radius)+": ")
+		assert.Equal(t, source.FieldOfView(radius, blocked), seenAmong(source, ringsOf(source, radius), blocked), source.String()+" within "+strconv.Itoa(radius)+": ")
 	})
 }
 
@@ -2492,7 +2504,7 @@ func ExampleHex_Ring() {
 
 func ExampleHex_Spiral() {
 	fmt.Println(Pt(0, 0).Spiral(1))
-	// Output: [(0,0) (1,0) (0,1) (-1,1) (-1,0) (0,-1) (1,-1)]
+	// Output: [(0,0) (0,1) (-1,1) (-1,0) (0,-1) (1,-1) (1,0)]
 }
 
 func ExampleHex_SpiralSeq() {
@@ -2733,6 +2745,16 @@ func seenAmong(source Hex, hexes []Hex, blocked func(Hex) bool) []Hex {
 	}
 
 	return seen
+}
+
+// ringsOf returns the hexes within radius of center, ring by ring outward in the order of Ring.
+func ringsOf(center Hex, radius int) []Hex {
+	var rings []Hex
+	for distance := range radius + 1 {
+		rings = append(rings, center.Ring(distance)...)
+	}
+
+	return rings
 }
 
 var (

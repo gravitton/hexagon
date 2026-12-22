@@ -175,7 +175,7 @@ increasing angle.
 ```go
 h.Range(2)  // all 19 hexes within radius 2
 h.Ring(2)   // the 12 hexes at exactly radius 2, in order around
-h.Spiral(2) // the same hexes as Range, ordered center-outward
+h.Spiral(2) // the same hexes as Range, center-outward in one unbroken line
 
 a, b := hex.Pt(-3, 1), hex.Pt(3, -2)
 a.LineTo(b) // the 7 hexes from a to b in a straight line
@@ -356,7 +356,7 @@ list of walls is enough on a small board; on a larger one use a lookup in a `map
 a grid, since a long list is scanned for every hex asked about.
 
 `FieldOfView` is the field over a whole range: what a unit sees, or a blast reaches. It
-gives the hexes of `Spiral(radius)` that `HasLineOfSight` sees, but sweeps the rings outward
+gives the hexes of `Range(radius)` that `HasLineOfSight` sees, but sweeps the rings outward
 once and asks `blocked` about each hex at most once, where a line to every hex walks the near
 ones again and again. At a radius of 40 it is about fifteen times faster; filter by
 `HasLineOfSight` for a handful of candidates.

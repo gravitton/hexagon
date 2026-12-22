@@ -14,6 +14,7 @@ opens with a **Breaking** group. Renames land as a rename; no deprecated alias i
 ## [Unreleased](https://github.com/gravitton/hexagon/compare/v1.9.2...main)
 
 ### Changed
+- **breaking** `Hex.Spiral` and `SpiralSeq` walk one unbroken line, each hex a neighbor of the one before: a ring starts one hex past its `SMinus` corner and ends on it, where it started on the corner and the walk jumped two steps to the next ring. `Ring` and `FieldOfView` keep their order
 - Require `geometry` v1.27.0
 
 ## [v1.9.2](https://github.com/gravitton/hexagon/compare/v1.9.1...v1.9.2) (2026-12-03)

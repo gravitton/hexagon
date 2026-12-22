@@ -65,7 +65,7 @@
 // map or a grid suits a board of any size, and slices.Contains on a list of blockers is enough
 // while the list is short.
 //
-// FieldOfView is the field of every hex within a radius, the hexes of Spiral that HasLineOfSight
+// FieldOfView is the field of every hex within a radius, the hexes of Range that HasLineOfSight
 // sees. It asks about a hex at most once, so it costs the size of the range where a line to every
 // hex costs that times the radius. FieldOfViewSector is the field of the hexes of Sector, swept
 // alone: it asks only about the hexes that can hide one of them, so a narrow cone costs a fraction

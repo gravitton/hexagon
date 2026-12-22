@@ -304,29 +304,37 @@ func (h Hex) Ring(radius int) []Hex {
 // RingSeq returns an iterator over the hexes of Ring, in the same order.
 func (h Hex) RingSeq(radius int) iter.Seq[Hex] {
 	return func(yield func(Hex) bool) {
-		if radius < 0 {
-			return
-		}
-		if radius == 0 {
-			yield(h)
-			return
-		}
-
-		for _, direction := range Directions() {
-			corner := h.Add(direction.Hex().Multiply(radius))
-			edge := direction.Turn(2).Hex()
-
-			for j := range radius {
-				if !yield(corner.Add(edge.Multiply(j))) {
-					return
-				}
-			}
-		}
+		h.ring(radius, 0, yield)
 	}
 }
 
-// Spiral returns the hexes of Range nearest first: the hex, then ring by ring outward in the order
-// of Ring. It returns nil for a negative radius.
+// ring yields the hexes at distance radius from the hex by increasing angle, starting first places
+// past the SMinus corner, at most radius, and reports whether it yielded them all.
+func (h Hex) ring(radius, first int, yield func(Hex) bool) bool {
+	if radius < 0 {
+		return true
+	}
+	if radius == 0 {
+		return yield(h)
+	}
+
+	for _, direction := range Directions() {
+		corner := h.Add(direction.Hex().Multiply(radius))
+		edge := direction.Turn(2).Hex()
+
+		for j := range radius {
+			if !yield(corner.Add(edge.Multiply(first + j))) {
+				return false
+			}
+		}
+	}
+
+	return true
+}
+
+// Spiral returns the hexes of Range nearest first, each a neighbor of the one before: the hex, then
+// ring by ring outward, each ring by increasing angle and ending on its SMinus corner, where Ring
+// starts. It returns nil for a negative radius.
 func (h Hex) Spiral(radius int) []Hex {
 	if radius < 0 {
 		return nil
@@ -339,10 +347,8 @@ func (h Hex) Spiral(radius int) []Hex {
 func (h Hex) SpiralSeq(radius int) iter.Seq[Hex] {
 	return func(yield func(Hex) bool) {
 		for r := 0; r <= radius; r++ {
-			for hex := range h.RingSeq(r) {
-				if !yield(hex) {
-					return
-				}
+			if !h.ring(r, 1, yield) {
+				return
 			}
 		}
 	}
@@ -566,9 +572,9 @@ func (h Hex) HasLineOfSight(target Hex, blocked func(Hex) bool) bool {
 	return true
 }
 
-// FieldOfView returns the hexes of Spiral(radius) that HasLineOfSight sees past the hexes blocked
-// reports, in that order. It asks blocked about each hex at most once, and returns nil for a
-// negative radius.
+// FieldOfView returns the hexes of Range(radius) that HasLineOfSight sees past the hexes blocked
+// reports, ring by ring outward in the order of Ring. It asks blocked about each hex at most once,
+// and returns nil for a negative radius.
 func (h Hex) FieldOfView(radius int, blocked func(Hex) bool) []Hex {
 	if radius < 0 {
 		return nil
