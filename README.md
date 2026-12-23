@@ -518,6 +518,7 @@ g.Path(hex.OffsetOddR.To(a), hex.OffsetOddR.To(b), passable, cost) // the cells 
 - [Red Blob Games: Hexagonal Grids][link-redblob-hexagons] – the hex math the package follows.
 - [What a 2D game needs in Go][link-post-libraries]
 - [Line of sight on hex grids in Go][link-post-line-of-sight]
+- [Hexagonal grids in Go][link-post-hexagons]
 
 ## Credits
 
@@ -548,4 +549,5 @@ The MIT License (MIT). Please see [License File][link-licence] for more informat
 [link-redblob-hexagons]:    https://www.redblobgames.com/grids/hexagons/
 [link-post-libraries]:      https://gravitton.github.io/blog/posts/gravitton-libraries/
 [link-post-line-of-sight]:  https://gravitton.github.io/blog/posts/hex-line-of-sight/
+[link-post-hexagons]:       https://gravitton.github.io/blog/posts/hexagonal-grids/
 [link-grid-hexagons]:       https://github.com/gravitton/grid#hexagons
