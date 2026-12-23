@@ -487,6 +487,21 @@ hextest.AssertFractionalHex(t, got, hex.FracPt(1.5, -0.5), "after lerp: ")
 
 Full reference: [pkg.go.dev][link-go-dev-reference].
 
+## Showcase
+
+The lab of [`gravitton/grid`][link-grid-hexagons], live, built on [`gravitton/engine`][link-engine]:
+keys 3 and 4 lay its map on flat-top and pointy-top hexes, the coordinates of this package beneath
+them, with a scout that walks the cheapest path to the hex clicked and lights what it sees.
+
+<p align="center">
+<a href="https://gravitton.github.io/engine/showcase/grid/">
+<img alt="A scout walking the cheapest path to its goal over a map of grass, forest and mountains, the cells it sees lit and the rest darkened, on a grid of each layout, hexagons among them" src="https://gravitton.github.io/engine/showcase/grid/screencast.gif" width="640">
+</a>
+</p>
+
+[Play it in the browser](https://gravitton.github.io/engine/showcase/grid/), or read
+[its source][link-showcase].
+
 ## Out of scope
 
 This package is the coordinate math alone: a hex knows its neighbors, its distances and its
@@ -551,3 +566,5 @@ The MIT License (MIT). Please see [License File][link-licence] for more informat
 [link-post-line-of-sight]:  https://gravitton.github.io/blog/posts/hex-line-of-sight/
 [link-post-hexagons]:       https://gravitton.github.io/blog/posts/hexagonal-grids/
 [link-grid-hexagons]:       https://github.com/gravitton/grid#hexagons
+[link-engine]:              https://github.com/gravitton/engine
+[link-showcase]:            https://github.com/gravitton/engine/tree/main/examples/showcase/grid#readme
