@@ -27,7 +27,7 @@ Hexagonal grid math: coordinates, ranges, lines and field of view
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gravitton/hexagon/refs/heads/main/docs/images/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gravitton/hexagon/refs/heads/main/docs/images/hero-light.svg">
-  <img alt="A scout's field of view of radius 24 in hexes, ring by ring, fading outward, with dark gaps where the walls hide the hexes behind them, and the goal at the edge of sight" src="https://raw.githubusercontent.com/gravitton/hexagon/refs/heads/main/docs/images/hero-light.svg">
+  <img alt="A scout's field of view of radius 23 in hexes, ring by ring, fading outward, with dark gaps where the walls hide the hexes behind them, and the goal at the edge of sight" src="https://raw.githubusercontent.com/gravitton/hexagon/refs/heads/main/docs/images/hero-light.svg">
 </picture>
 <br>
 <sub>Every picture in this README is drawn from what the package returns for the call beside it.</sub>
